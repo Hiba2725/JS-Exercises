@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>JS Tasks</title>
+</head>
+
+<body>
+
+    <div class="wrap" role="main">
+        <header>
+            <div class="logo">JS</div>
+            <div>
+                <h1>10 JavaScript Tasks — Stylish UI</h1>
+                <p class="lead">Click any task, enter a value, and see the magic below!</p>
+            </div>
+        </header>
+
+        <main>
+            <section class="grid" aria-label="Tasks">
+                <!-- 10 task cards -->
+                <div class="task">
+                    <h3>1. Sum of two numbers</h3>
+                    <p>Input two numbers → display sum</p>
+                    <button class="btn" onclick="task1()">Run</button>
+                </div>
+
+                <div class="task">
+                    <h3>2. Sum of three numbers</h3>
+                    <p>Input three numbers → display sum</p>
+                    <button class="btn" onclick="task2()">Run</button>
+                </div>
+
+                <div class="task">
+                    <h3>3. Alert sum of two numbers</h3>
+                    <p>Uses alert() to show sum</p>
+                    <button class="btn" onclick="task3()">Run</button>
+                </div>
+
+                <div class="task">
+                    <h3>4. Sum, Diff, Product, Quotient</h3>
+                    <p>All 4 basic operations</p>
+                    <button class="btn" onclick="task4()">Run</button>
+                </div>
+
+                <div class="task">
+                    <h3>5. Greet + sum</h3>
+                    <p>Enter name & numbers → greeting + sum</p>
+                    <button class="btn" onclick="task5()">Run</button>
+                </div>
+
+                <div class="task">
+                    <h3>6. Integer sum (console)</h3>
+                    <p>parseInt and show in console</p>
+                    <button class="btn" onclick="task6()">Run</button>
+                </div>
+
+                <div class="task">
+                    <h3>7. Validate inputs then add</h3>
+                    <p>Checks inputs are numbers</p>
+                    <button class="btn" onclick="task7()">Run</button>
+                </div>
+
+                <div class="task">
+                    <h3>8. Add 10 to number</h3>
+                    <p>User number + 10</p>
+                    <button class="btn" onclick="task8()">Run</button>
+                </div>
+
+                <div class="task">
+                    <h3>9. Sum → Even or Odd</h3>
+                    <p>Checks parity of sum</p>
+                    <button class="btn" onclick="task9()">Run</button>
+                </div>
+
+                <div class="task">
+                    <h3>10. Simple calculator</h3>
+                    <p>Two numbers + operator (+ - * /)</p>
+                    <button class="btn" onclick="task10()">Run</button>
+                </div>
+            </section>
+
+            <section class="result" aria-live="polite">
+                <div class="head">
+                    <div class="title">Results</div>
+                    <div class="time" id="timeLabel">No action yet</div>
+                </div>
+                <div id="output" class="outputText">Click any task to run it — results will appear here.</div>
+
+                <div class="controls">
+                    <button class="btn-clear" onclick="clearOutput()">Clear</button>
+                    <div style="color:var(--muted); font-size:13px">Tip: Cancel in prompt to abort.</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+
+
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>

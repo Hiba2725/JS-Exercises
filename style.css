@@ -1,0 +1,240 @@
+:root {
+    --bg1: #0f1724;
+    --bg2: #071326;
+    --card: rgba(255, 255, 255, 0.06);
+    --glass: rgba(255, 255, 255, 0.06);
+    --accentA: #7bffcb;
+    --accentB: #64c8ff;
+    --btn-grad: linear-gradient(90deg, #7bffcb 0%, #64c8ff 100%);
+    --muted: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(100, 200, 255, 0.06), transparent),
+    linear-gradient(135deg, var(--bg1), var(--bg2));
+    color: #eaf6ff;
+    padding: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wrap {
+    width: min(1200px, 96%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 12px 40px rgba(3, 10, 20, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transform: translateY(20px);
+    animation: dropIn .6s cubic-bezier(.2, .9, .2, 1) forwards;
+}
+
+@keyframes dropIn {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.995);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 12px;
+}
+
+.logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accentA), var(--accentB));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #042126;
+    font-size: 20px;
+    box-shadow: 0 8px 30px rgba(100, 200, 255, 0.08);
+}
+
+h1 {
+    margin: 0;
+    font-size: 20px
+}
+
+p.lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.task {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border-radius: 10px;
+    padding: 10px;
+    min-height: 68px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid var(--glass-border);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.task:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 36px rgba(3, 10, 20, 0.5);
+}
+
+.task h3 {
+    margin: 0;
+    font-size: 13px;
+    color: #e8fbff
+}
+
+.task p {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--muted)
+}
+
+.btn {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--btn-grad);
+    color: #002428;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(50, 150, 180, 0.12);
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.btn:active {
+    transform: translateY(2px) scale(.995)
+}
+
+.btn:hover {
+    box-shadow: 0 14px 30px rgba(50, 150, 180, 0.18);
+}
+
+/* output/result area */
+.result {
+    margin-top: 18px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border-radius: 10px;
+    padding: 14px;
+    min-height: 84px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.result .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.result .title {
+    font-weight: 700;
+    color: #dffaff;
+    font-size: 14px;
+}
+
+.result .time {
+    font-size: 12px;
+    color: var(--muted)
+}
+
+.outputText {
+    margin-top: 6px;
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 15px;
+    color: #e9f9ff;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: fadeUp .28s ease .06s forwards;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* responsive */
+@media (max-width:1100px) {
+    .grid {
+        grid-template-columns: repeat(4, 1fr)
+    }
+}
+
+@media (max-width:900px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr)
+    }
+}
+
+@media (max-width:640px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .wrap {
+        padding: 16px
+    }
+}
+
+@media (max-width:420px) {
+    .grid {
+        grid-template-columns: 1fr
+    }
+}
+
+/* small clear button */
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    align-items: center;
+}
+
+.btn-clear {
+    background: transparent;
+    border: 1px dashed rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
